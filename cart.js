@@ -1,0 +1,7 @@
+function init(){let pc=null;const sc=ld("dz_pc",null);
+function R(){const c=cart(),P=prods();let t=0,h="";for(const k in c){const p=P.find(x=>x.id==k);if(!p){delete c[k];continue}if(c[k]>p.stock)c[k]=p.stock;if(c[k]<1){delete c[k];continue}t+=fin(p)*c[k];h+=`<div class="box row"><img class="thumb" src="${p.img}" alt=""><b style="flex:3">${esc(p.n)}</b><span><button class="btn sm" data-a="${k}" data-d="-1">−</button> ${F(c[k])} <button class="btn sm" data-a="${k}" data-d="1">+</button></span><span>${M(fin(p)*c[k])}</span><button class="btn sm red" data-a="${k}" data-d="x">حذف</button></div>`}
+sv("dz_cart",c);$("#L").innerHTML=h||'<div class="box">سبد شما خالی است.</div>';const off=pc?Math.round(t*pc.pct/100):0;sv("dz_pc",pc?pc.code:null);
+$("#T").innerHTML=`جمع: ${M(t)} تومان`+(pc?`<br>تخفیف (${esc(pc.code)} – ${F(pc.pct)}٪): ${M(off)}-`:"")+`<br><b style="font-size:1.4rem">قابل پرداخت: ${M(t-off)} تومان</b>`;$("#ck").hidden=!t;upb()}
+if(sc){pc=codes().find(x=>x.on&&x.code==sc)||null}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(!b)return;const c=cart(),k=b.dataset.a,d=b.dataset.d,p=prods().find(x=>x.id==k);if(d=="x")delete c[k];else{if(+d>0&&c[k]>=p.stock)return toast("موجودی کافی نیست");c[k]+=+d;if(c[k]<1)delete c[k]}sv("dz_cart",c);R()});
+$("#ap").onclick=()=>{const v=$("#cd").value.trim().toUpperCase(),c=codes().find(x=>x.on&&x.code.toUpperCase()==v);pc=c||null;toast(c?"کد تخفیف اعمال شد":"کد معتبر نیست");R()};R()}
